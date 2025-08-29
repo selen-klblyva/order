@@ -1,0 +1,65 @@
+server:
+  port: 8084
+
+
+logging:
+  level:
+    com.example.orderservice: DEBUG
+    feign: DEBUG
+    feign.Client: DEBUG
+    feign.Logger: DEBUG
+
+spring:
+  application:
+    name: order-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/orderdb
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+    drop-first: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    hostname: order-service
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${server.port}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: prometheus,metrics
+  metrics:
+    export:
+      prometheus:
+  endpoint:
+    prometheus:
+      enabled: true
+
+auth:
+  service:
+    url: http://localhost:8081
+
+product:
+  service:
+    url: http://localhost:8082
+
+
+
+
+
